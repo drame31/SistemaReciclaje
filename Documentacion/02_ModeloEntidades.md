@@ -73,14 +73,14 @@ erDiagram
     }
 
     USUARIO {
-        int PersonaID PK_FK
+        int PersonaID PK "tambien FK hacia PERSONA"
         int DistritoID FK
         int PuntosDisponibles
         int PuntosHistoricos
     }
 
     ADMINISTRADOR {
-        int PersonaID PK_FK
+        int PersonaID PK "tambien FK hacia PERSONA"
         varchar Institucion
     }
 

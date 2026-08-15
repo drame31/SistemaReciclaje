@@ -92,16 +92,14 @@ flowchart TD
     B -->|Papel| C[puntos = kilos * 5]
     C --> D{¿kilos >= 10?}
     D -->|Sí| E[puntos = puntos * 1.10]
-    D -->|No| F[ ]
-    E --> G[Redondear]
-    F --> G
+    D -->|No| G[Redondear]
+    E --> G
 
     B -->|Plástico| H[puntos = kilos * 8]
     H --> I{¿Requiere<br/>lavado?}
     I -->|Sí| J[puntos = puntos * 0.75]
-    I -->|No| K[ ]
+    I -->|No| G
     J --> G
-    K --> G
 
     B -->|Vidrio| L[puntos = kilos * 4] --> G
     B -->|Metal| M{¿Es aluminio?}

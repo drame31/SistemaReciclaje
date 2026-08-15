@@ -1,0 +1,22 @@
+# Compilacion
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+*.VC.db
+*.opendb
+
+# Base de datos local
+*.mdf
+*.ldf
+*.ndf
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

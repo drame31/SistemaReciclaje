@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro de entregas — Programa Comunal de Reciclaje</title>
+    <meta name="description" content="Registro de materiales reciclados del programa comunal: cuánto entregó cada vecino, cuántos puntos ganó y qué se ha recuperado en total.">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <p class="encabezado__etiqueta">Municipalidad de Montes de Oca</p>
+            <h1>Programa comunal de reciclaje</h1>
+            <p class="encabezado__bajada">
+                Registro de entregas en los centros de acopio. Cada kilo recuperado suma
+                puntos al vecino y sale del relleno sanitario.
+            </p>
+        </div>
+    </header>
+
+    <main id="contenido" class="contenedor">
+
+        <!-- Resumen general. Los valores los llena app.js -->
+        <section class="panel" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Lo que lleva la comunidad</h2>
+
+            <dl class="indicadores">
+                <div class="indicador">
+                    <dt>Material recuperado</dt>
+                    <dd><span id="total-kilos">0</span> <span class="indicador__unidad">kg</span></dd>
+                </div>
+                <div class="indicador">
+                    <dt>Entregas registradas</dt>
+                    <dd><span id="total-entregas">0</span></dd>
+                </div>
+                <div class="indicador">
+                    <dt>Puntos otorgados</dt>
+                    <dd><span id="total-puntos">0</span></dd>
+                </div>
+                <div class="indicador">
+                    <dt>Emisiones evitadas</dt>
+                    <dd><span id="total-co2">0</span> <span class="indicador__unidad">kg CO<sub>2</sub>e</span></dd>
+                </div>
+            </dl>
+
+            <p class="nota">
+                El CO<sub>2</sub> evitado es una estimación: se multiplica cada kilo por un factor
+                de referencia según el material. No es una medición hecha en el centro de acopio.
+            </p>
+        </section>
+
+        <div class="columnas">
+
+            <!-- Formulario de registro -->
+            <section class="panel" aria-labelledby="titulo-registro">
+                <h2 id="titulo-registro">Registrar una entrega</h2>
+
+                <form id="formulario-entrega" novalidate>
+                    <div class="campo">
+                        <label for="vecino">Vecino</label>
+                        <select id="vecino" name="vecino" required aria-required="true"
+                                aria-describedby="error-vecino">
+                            <option value="">Seleccione un vecino</option>
+                        </select>
+                        <p class="error" id="error-vecino" role="alert"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="material">Material</label>
+                        <select id="material" name="material" required aria-required="true"
+                                aria-describedby="ayuda-material error-material">
+                            <option value="">Seleccione un material</option>
+                        </select>
+                        <p class="ayuda" id="ayuda-material">Elija un material para ver cómo debe entregarse.</p>
+                        <p class="error" id="error-material" role="alert"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="kilos">Kilos entregados</label>
+                        <input type="number" id="kilos" name="kilos" min="0.1" max="500" step="0.1"
+                               inputmode="decimal" required aria-required="true"
+                               aria-describedby="ayuda-kilos error-kilos">
+                        <p class="ayuda" id="ayuda-kilos">Entre 0,1 y 500 kg por entrega.</p>
+                        <p class="error" id="error-kilos" role="alert"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="centro">Centro de acopio</label>
+                        <select id="centro" name="centro" required aria-required="true"
+                                aria-describedby="error-centro">
+                            <option value="">Seleccione un centro</option>
+                        </select>
+                        <p class="error" id="error-centro" role="alert"></p>
+                    </div>
+
+                    <!-- El cálculo se muestra antes de confirmar, igual que en el mostrador -->
+                    <p class="estimado" id="estimado" aria-live="polite">
+                        Complete material y kilos para ver los puntos que otorga la entrega.
+                    </p>
+
+                    <div class="acciones">
+                        <button type="submit" class="boton boton--primario">Registrar entrega</button>
+                        <button type="reset" class="boton">Limpiar</button>
+                    </div>
+                </form>
+
+                <p class="mensaje" id="mensaje" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Distribución por categoría -->
+            <section class="panel" aria-labelledby="titulo-categorias">
+                <h2 id="titulo-categorias">Qué se está recuperando</h2>
+
+                <ul class="distribucion" id="distribucion">
+                    <li class="vacio">Todavía no hay entregas registradas.</li>
+                </ul>
+
+                <h3 class="subtitulo">Vecinos con más puntos</h3>
+                <ol class="ranking" id="ranking">
+                    <li class="vacio">Sin datos.</li>
+                </ol>
+            </section>
+
+        </div>
+
+        <!-- Historial -->
+        <section class="panel" aria-labelledby="titulo-historial">
+            <h2 id="titulo-historial">Últimas entregas</h2>
+
+            <div class="tabla-scroll">
+                <table class="tabla">
+                    <caption class="visualmente-oculto">
+                        Historial de entregas registradas, de la más reciente a la más antigua
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Vecino</th>
+                            <th scope="col">Material</th>
+                            <th scope="col" class="numero">Kilos</th>
+                            <th scope="col" class="numero">Puntos</th>
+                            <th scope="col">Centro</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historial">
+                        <tr class="fila-vacia">
+                            <td colspan="6">Todavía no hay entregas registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>
+                Prototipo académico. Los datos se guardan en este navegador
+                (<code>localStorage</code>), no se envían a ningún servidor.
+            </p>
+            <p>
+                <button type="button" class="boton boton--texto" id="reiniciar">
+                    Restaurar datos de ejemplo
+                </button>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
